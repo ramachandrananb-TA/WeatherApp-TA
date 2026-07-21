@@ -1,0 +1,6 @@
+{
+  "name": "Weather Intelligence",
+  "description": "A Weather Intelligence App that provides real-time weather forecasts, interactive charts, and AI-powered climate insights and planning recommendations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
