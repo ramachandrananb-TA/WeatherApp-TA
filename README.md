@@ -1,8 +1,8 @@
 # Aura Weather Intelligence 🌌🧪
 
-Aura Weather Intelligence is a full-stack, state-of-the-art meteorological analytics application. Designed with a premium **"Frosted Glass"** dark theme, it delivers high-fidelity real-time forecasts, interactive micro-climate visualizations, and AI-powered hyper-local activity planning recommendations.
+Aura Weather Intelligence is an advanced, high-fidelity meteorological analytics dashboard. Designed with a premium, glassmorphic **"Frosted Glass"** dark theme, it delivers real-time forecasts, interactive micro-climate trend charts, and deterministic, code-based hyper-local planning and safety recommendations.
 
-The system uses a robust React front end powered by Vite, coupled with an Express middle-tier server proxy that handles API credentials securely and leverages Google Gemini AI for advanced meteorological interpretation.
+The system features a 100% client-side React frontend powered by Vite, which makes it ideal for direct, zero-overhead deployments on static hosting platforms like **Cloudflare Pages**. It can also be optionally run via the included Express Node.js server.
 
 ---
 
@@ -10,16 +10,16 @@ The system uses a robust React front end powered by Vite, coupled with an Expres
 
 ### 🔍 Global Autocomplete Search
 * **Responsive Location Fetching:** Instantly queries the Open-Meteo Geocoding API with smart debouncing (400ms) to locate any city worldwide.
-* **Persistent History Cache:** Saves your last five successful searches locally via `localStorage` for rapid single-click recalibration.
+* **Persistent History Cache:** Saves your last five successful searches locally via `localStorage` for rapid, single-click recall.
 
 ### 🌡️ Real-Time Glassmorphic Bento Dashboard
 * **Dynamic Meteorological Indicators:** Tracks core measurements including temperature, apparent feel, wind speed/direction, barometric pressure, precipitation depth, cloud cover, and daily maximum UV exposure.
-* **Intelligent Threshold Alerts:** Dynamically signals active danger/risk markers (e.g., advising sunscreen application if the UV index exceeds 6).
+* **Intelligent Threshold Alerts:** Dynamically flags active risk/danger conditions (e.g., severe heat warnings, freeze warnings, high wind advisories, and high UV indexes) using specific visual accents.
 
-### 🧠 Gemini-Powered Climate Planning Hub
-* **Automated Weather Summarization:** Distills complex, multi-day forecasting tables into an elegant, high-level structural assessment.
-* **Activity & Travel Suitability:** Synthesizes actionable advice spanning apparel recommendations, commute safety, home/garden protection, and outdoor exercises.
-* **Trend Analysis:** Highlights anomalies comparing regional micro-climates to multi-year moving averages.
+### 📊 Aura Climate Planning Hub
+* **Deterministic Rule Engine:** Synthesizes actionable, multi-dimensional weather advice locally in-browser spanning apparel guidelines, commute safety warnings, and home/garden asset protection.
+* **Forecast Summarization:** Programmatically interprets current weather codes, humidity ranges, and upcoming 7-day temperature differentials.
+* **Trend Analysis:** Analyzes regional pressure shifts (high vs. low barometric zones) to model micro-climatic stability.
 
 ### 📈 Interactive Micro-Climate Visualizations
 * **Hourly Trend Curve (24h):** High-precision Area Chart tracking physical temperature variations alongside apparent "Feels Like" projections.
@@ -30,44 +30,38 @@ The system uses a robust React front end powered by Vite, coupled with an Expres
 
 ## 🛠️ Technology Stack
 
-* **Frontend Framework:** React 18 + Vite (Tailwind CSS, Lucide Icons)
-* **Backend Runtime:** Node.js + Express (TSX Dev / CommonJS Production bundler)
-* **AI Engine:** Google GenAI SDK (`gemini-3.5-flash`)
+* **Frontend Framework:** React 18 + Vite + TypeScript (Tailwind CSS, Lucide Icons)
 * **Data Visualization:** Recharts + D3-shape curves
 * **Meteorology Services:** Open-Meteo Global Forecasting Suite
+* **Deployment Friendly:** 100% static asset generation, fully compatible with **Cloudflare Pages**, GitHub Pages, or Vercel out of the box.
 
 ---
 
 ## 🚀 Quick Start Guide
 
-### 1. Environment Configuration
-Create a `.env` file in the root directory and add your Google Gemini API Key. (Refer to `.env.example` for reference):
-```env
-GEMINI_API_KEY=your_gemini_api_key_here
-```
-
-### 2. Development Mode
-Run the development environment. The server boots automatically on port `3000` using `tsx`:
+### 1. Local Development
+Run the development environment using npm:
 ```bash
+# Install dependencies
+npm install
+
+# Run the local Vite dev server
 npm run dev
 ```
 
-### 3. Production Build & Execution
-Bundle the React app and compile the Express server into a highly optimized, self-contained standalone CommonJS file:
+### 2. Static Production Build
+Compile the application into highly optimized, static HTML, CSS, and JS files:
 ```bash
-# Build both frontend static assets and server.cjs
+# Build the production assets
 npm run build
-
-# Start the optimized Node server
-npm run start
 ```
+This output is placed inside the `/dist` directory and is ready to be hosted on any static file provider.
 
 ---
 
 ## 📂 Project Architecture
 
 ```
-├── server.ts                 # Express Server Entry (Vite development middleware & Gemini API proxy)
 ├── package.json              # Script automation & dependency manifest
 ├── src/
 │   ├── App.tsx               # Main Dashboard orchestration & State Synchronization
@@ -75,16 +69,23 @@ npm run start
 │   ├── types.ts              # Strongly typed Meteorological & Geocoding interfaces
 │   ├── index.css             # Tailwind style sheets & Custom Display Font variables
 │   ├── utils/
-│   │   └── weatherUtils.ts   # WMO Weather Interpretation Code (WW) to Lucide icon map
+│   │   ├── weatherUtils.ts         # WMO Weather Interpretation Code (WW) to Lucide icon mapping
+│   │   └── recommendationEngine.ts # Programmatic deterministic local recommendations engine
 │   └── components/
 │       ├── CitySearch.tsx       # Geocoding autocomplete & Local History controls
 │       ├── CurrentWeather.tsx   # Glassmorphic current climate bento panel
 │       ├── ForecastSection.tsx  # Collapsible 7-day detail forecast matrices
 │       ├── WeatherCharts.tsx    # Recharts rendering engine for climate trends
-│       └── PlanningInsights.tsx # Gemini advice display & skeleton loader
+│       └── PlanningInsights.tsx # Climate planning dashboard display & skeleton loader
 ```
 
 ---
 
-## 🔐 API Key Security
-To prevent browser leak hazards, the application employs a proxy pattern. The Gemini API key remains purely server-side. In development and production, the UI calls `/api/recommendations`, which forwards structured weather logs safely to the backend LLM orchestrator.
+## ☁️ Cloudflare Pages Deployment Settings
+To deploy this application to **Cloudflare Pages**:
+1. Connect your GitHub repository containing this codebase.
+2. Configure the Build settings as follows:
+   * **Framework Preset:** `Vite` (or `None`)
+   * **Build command:** `npm run build`
+   * **Build output directory:** `dist`
+3. Click **Save and Deploy**. No environment variables or API keys are required!

@@ -124,7 +124,7 @@ export default function PlanningInsights({ recommendations, isLoading, error }: 
       <div className="flex items-center space-x-2.5">
         <div className="w-2.5 h-2.5 rounded-full bg-indigo-400 animate-ping"></div>
         <h3 className="text-xs font-bold uppercase tracking-widest text-indigo-300">
-          AI Climate Planning Hub
+          Aura Climate Planning Hub
         </h3>
       </div>
 

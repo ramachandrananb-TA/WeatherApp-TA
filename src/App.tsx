@@ -18,6 +18,7 @@ import ForecastSection from "./components/ForecastSection";
 import WeatherCharts from "./components/WeatherCharts";
 import PlanningInsights from "./components/PlanningInsights";
 import { GeocodingResult, WeatherData, WeatherRecommendations } from "./types";
+import { generateRecommendations } from "./utils/recommendationEngine";
 
 // Default City: Tokyo, Japan
 const DEFAULT_CITY: GeocodingResult = {
@@ -78,7 +79,7 @@ export default function App() {
       const data: WeatherData = await res.json();
       setWeatherData(data);
       
-      // Immediately trigger AI recommendations once we have forecast data
+      // Immediately trigger recommendations once we have forecast data
       fetchAiRecommendations(data, city.name);
     } catch (err: any) {
       console.error(err);
@@ -88,44 +89,16 @@ export default function App() {
     }
   };
 
-  // AI recommendations fetcher via Express API Route
-  const fetchAiRecommendations = async (weather: WeatherData, cityName: string) => {
+  // Local programmatic recommendations generator (runs completely in-browser)
+  const fetchAiRecommendations = (weather: WeatherData, cityName: string) => {
     setIsAiLoading(true);
     setAiError(null);
     try {
-      const reducedWeather = {
-        latitude: weather.latitude,
-        longitude: weather.longitude,
-        timezone: weather.timezone,
-        current: weather.current,
-        daily: weather.daily,
-        hourly_summary_24h: {
-          temperature_2m: weather.hourly.temperature_2m.slice(0, 24),
-          precipitation_probability: weather.hourly.precipitation_probability.slice(0, 24),
-          weather_code: weather.hourly.weather_code.slice(0, 24),
-        }
-      };
-
-      const res = await fetch("/api/recommendations", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          weatherData: reducedWeather,
-          city: cityName,
-        }),
-      });
-
-      if (!res.ok) {
-        throw new Error(`AI recommendation engine responded with status ${res.status}`);
-      }
-
-      const aiData: WeatherRecommendations = await res.json();
-      setRecommendations(aiData);
+      const localRecommendations = generateRecommendations(weather, cityName);
+      setRecommendations(localRecommendations);
     } catch (err: any) {
       console.error(err);
-      setAiError(err.message || "Unable to load intelligence advice.");
+      setAiError(err.message || "Unable to compute meteorological insights.");
     } finally {
       setIsAiLoading(false);
     }
@@ -272,7 +245,7 @@ export default function App() {
             <span>Open-Meteo free API</span>
             <span>•</span>
             <BrainCircuit className="h-3.5 w-3.5" />
-            <span>Gemini 3.5 AI Core</span>
+            <span>Deterministic Rules Engine</span>
             <span>•</span>
             <span>METEO-SAT ENGINE v4.2.1</span>
           </div>
